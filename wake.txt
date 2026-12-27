@@ -1,0 +1,227 @@
+знает: ['мьюз', 'муз', 'муза', 'музы', 'музу', 'мисс', 'мюзик', 'мьюзик', 'мюсли', 'юз', 'юс', 'узы', 'муж', 'мус', 'мью', 'мю', 'ньюс', 'ньюз', 'мюзикл', 'мьюзикл', 'союз', 'блюз', 'хей', 'эй', 'хэй', 'хай', 'окей', 'гей', 'ютуб', 'ютубе', 'ютюб', 'яндекс', 'яндексе', 'плейлист', 'вруби', 'громче', 'громкость']
+не знает: ['мюз', 'мьюс', 'мюс', 'мьюзе', 'мюзе', 'мисью', 'мюзет', 'спотифай', 'спотифае', 'спотик', 'фонк']
+
+как слышится имя целиком:
+  pos_anna_0             Хей мьюз, вруби мой плейлист -> в семью с вруби мой плэй лист
+  pos_anna_1             Эй мьюз, громче -> эй мьюз громче
+  pos_anna_2             Мьюз, следующий трек -> мьюз следующий трек
+  pos_anna_3             Хей, мьюс, включи кино группа крови -> все мьюз включи кино группа крови
+  pos_elena_0            Хей мьюз, громче -> все ньюс громче
+  pos_elena_1            Эй мьюз, следующий трек -> эй ньюс следующий трек
+  pos_elena_2            Мьюз, включи кино группа крови -> ньюс включи кино группа крови
+  pos_elena_3            Хей, мьюс, громкость пятьдесят -> всей ньюс громкость пятьдесят
+  pos_irina_0            Хей мьюз, следующий трек -> мьюз следующий трек
+  pos_irina_1            Эй мьюз, включи кино группа крови -> и мьюз включи кино группа крови
+  pos_irina_2            Мьюз, громкость пятьдесят -> мьюз громкость пятьдесят
+  pos_irina_3            Хей, мьюс, поставь на паузу -> всей мьюз поставь на паузу
+  pos_aleksandr_0        Хей мьюз, включи кино группа крови -> все мьюз включи кино группа крови
+  pos_aleksandr_1        Эй мьюз, громкость пятьдесят -> и мьюз громкость пятьдесят
+  pos_aleksandr_2        Мьюз, поставь на паузу -> мьюз поставь на паузу
+  pos_aleksandr_3        Хей, мьюс, вруби мой плейлист -> всей мьюз вруби мой плей лист
+  pos_artemiy_0          Хей мьюз, громкость пятьдесят -> все ньюс громкость пятьдесят
+  pos_artemiy_1          Эй мьюз, поставь на паузу -> и ньюс поставь на паузу
+  pos_artemiy_2          Мьюз, вруби мой плейлист -> дюз вруби мой плейлист
+  pos_artemiy_3          Хей, мьюс, громче -> все ньюс громче
+  pos_pavel_0            Хей мьюз, поставь на паузу -> кей мьюз поставь на паузу
+  pos_pavel_1            Эй мьюз, вруби мой плейлист -> эй ньюс вруби мой плейлист
+  pos_pavel_2            Мьюз, громче -> мьюз громче
+  pos_pavel_3            Хей, мьюс, следующий трек -> щей мьюз следующий трек
+  pos_tatiana_0          Хей мьюз, вруби мой плейлист -> семью с вруби мой плейлист
+  pos_tatiana_1          Эй мьюз, громче -> и ньюс громче
+  pos_tatiana_2          Мьюз, следующий трек -> ньюс следующий трек
+  pos_tatiana_3          Хей, мьюс, включи кино группа крови -> хей ньюс включи кино группа крови
+  pos_victoria_0         Хей мьюз, громче -> схеме юз громче
+  pos_victoria_1         Эй мьюз, следующий трек -> эй мьюз следующий трек
+  pos_victoria_2         Мьюз, включи кино группа крови -> мьюз включи кино группа крови
+  pos_victoria_3         Хей, мьюс, громкость пятьдесят -> щи мьюз громкость пятьдесят
+  pos_mikhail_0          Хей мьюз, следующий трек -> все ньюс следующий трек
+  pos_mikhail_1          Эй мьюз, включи кино группа крови -> и мьюз включи кино группа крови
+  pos_mikhail_2          Мьюз, громкость пятьдесят -> мьюз громкость пятьдесят
+  pos_mikhail_3          Хей, мьюс, поставь на паузу -> всей мьюз поставь на паузу
+  pos_vitaliy_0          Хей мьюз, включи кино группа крови -> все с включи кино группа крови
+  pos_vitaliy_1          Эй мьюз, громкость пятьдесят -> и мьюз громкость пятьдесят
+  pos_vitaliy_2          Мьюз, поставь на паузу -> минус поставь на паузу
+  pos_vitaliy_3          Хей, мьюс, вруби мой плейлист -> включи минус вруби мой плэй лист
+  pos_yuriy_0            Хей мьюз, громкость пятьдесят -> фильм люс громкость пятьдесят
+  pos_yuriy_1            Эй мьюз, поставь на паузу -> им люс поставь на паузу
+  pos_yuriy_2            Мьюз, вруби мой плейлист -> минус вруби мой плэй лист
+  pos_yuriy_3            Хей, мьюс, громче -> всей минус громче
+  pos_arina_0            Хей мьюз, поставь на паузу -> семью с поставь на паузу
+  pos_arina_1            Эй мьюз, вруби мой плейлист -> эй мьюз вруби мой плейлист
+  pos_arina_2            Мьюз, громче -> мьюз громче
+  pos_arina_3            Хей, мьюс, следующий трек -> кей мьюз следующий трек
+
+как слышатся сервисы и английские имена:
+  вруби мой плейлист в спотифай -> вруби мой плэй лист вспотевший
+  вруби мой плейлист в спотифай -> вруби мой плей лист вспотевший
+  включи кино в спотифае -> включи кино вспотевшее
+  включи кино в спотифае -> включи кино в спасти фэйт
+  включи кино в ютубе -> включи кино в ютубе
+  включи кино в ютубе -> включи кино в ютубе
+  поставь музыку в яндексе -> поставь музыку в яндексе
+  поставь музыку в яндексе -> поставь музыку в яндексе
+  включи фонк -> включи фонг
+  включи фонк -> включи фонд
+  вруби плейлист фонк -> вруби плэй лист фонг
+  вруби плейлист фонк -> вруби плей лист фонд
+  включи линкин парк -> включи линкин парк
+  включи линкин парк -> включи линкин парк
+  вруби металлику -> вруби металлику
+  вруби металлику -> вруби металлику
+  включи имэджин драгонс -> включи имоджен драгонс
+  включи имэджин драгонс -> включи имоджен джин драгонс
+  вруби музыку -> вруби музыку
+  вруби музыку -> вруби музыку
+  выруби музыку -> вруби музыку
+  выруби музыку -> вруби музыку
+  вруби погромче -> вруби погромче
+  вруби погромче -> вруби погромче
+  громкость тридцать пять -> громкость тридцать пять
+  громкость тридцать пять -> громкость тридцать пять
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+
+в приложении ['мьюз']: порог 0.5: 47/48 ложных 3/76, порог 0.7: 47/48 ложных 3/76, порог 0.9: 47/48 ложных 1/76, порог 0.99: 47/48 ложных 1/76
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+    pos_anna_0 | вруби мой плейлист | вруби мой плэй лист | {0.5: (2.1, 1.2, 'мьюз', 1.0), 0.7: (2.1, 1.2, 'мьюз', 1.0), 0.9: (2.1, 1.2, 'мьюз', 1.0), 0.99: (2.1, 1.2, 'мьюз', 1.0)}
+    pos_anna_1 | громче | громче | {0.5: (2.1, 1.23, 'мьюз', 1.0), 0.7: (2.1, 1.23, 'мьюз', 1.0), 0.9: (2.1, 1.23, 'мьюз', 1.0), 0.99: (2.1, 1.23, 'мьюз', 1.0)}
+    pos_anna_2 | следующий трек | следующий трек | {0.5: (1.9, 1.14, 'мьюз', 1.0), 0.7: (1.9, 1.14, 'мьюз', 1.0), 0.9: (1.9, 1.14, 'мьюз', 1.0), 0.99: (1.9, 1.14, 'мьюз', 1.0)}
+    pos_anna_3 | включи кино группа крови | включи кино группа крови | {0.5: (3.1, 1.53, 'мьюз', 1.0), 0.7: (3.1, 1.53, 'мьюз', 1.0), 0.9: (3.1, 1.53, 'мьюз', 1.0), 0.99: (3.1, 1.53, 'мьюз', 1.0)}
+    pos_elena_0 | громче | громче | {0.5: (2.1, 1.35, 'мьюз', 1.0), 0.7: (2.1, 1.35, 'мьюз', 1.0), 0.9: (2.1, 1.35, 'мьюз', 1.0), 0.99: (2.1, 1.35, 'мьюз', 1.0)}
+    pos_elena_1 | следующий трек | следующий трек | {0.5: (2.1, 1.26, 'мьюз', 1.0), 0.7: (2.1, 1.26, 'мьюз', 1.0), 0.9: (2.1, 1.26, 'мьюз', 1.0), 0.99: (2.1, 1.26, 'мьюз', 1.0)}
+    pos_elena_2 | включи кино группа крови | включи кино группа крови | {0.5: (2.4, 1.11, 'мьюз', 1.0), 0.7: (2.4, 1.11, 'мьюз', 1.0), 0.9: (2.4, 1.11, 'мьюз', 1.0), 0.99: (2.4, 1.11, 'мьюз', 1.0)}
+    pos_elena_3 | громкость пятьдесят | громкость пятьдесят | {0.5: (2.4, 1.53, 'мьюз', 1.0), 0.7: (2.4, 1.53, 'мьюз', 1.0), 0.9: (2.4, 1.53, 'мьюз', 1.0), 0.99: (2.4, 1.53, 'мьюз', 1.0)}
+    pos_irina_0 | следующий трек | следующий трек | {0.5: (2.6, 1.53, 'мьюз', 1.0), 0.7: (2.6, 1.53, 'мьюз', 1.0), 0.9: (2.6, 1.53, 'мьюз', 1.0), 0.99: (2.6, 1.53, 'мьюз', 1.0)}
+    pos_irina_1 | включи кино группа крови | включи кино группа крови | {0.5: (2.1, 1.41, 'мьюз', 1.0), 0.7: (2.1, 1.41, 'мьюз', 1.0), 0.9: (2.1, 1.41, 'мьюз', 1.0), 0.99: (2.1, 1.41, 'мьюз', 1.0)}
+    pos_irina_2 | громкость пятьдесят | громкость пятьдесят | {0.5: (2.1, 1.38, 'мьюз', 1.0), 0.7: (2.1, 1.38, 'мьюз', 1.0), 0.9: (2.1, 1.38, 'мьюз', 1.0), 0.99: (2.1, 1.38, 'мьюз', 1.0)}
+    pos_irina_3 | поставь на паузу | поставь на паузу | {0.5: (2.8, 2.04, 'мьюз', 1.0), 0.7: (2.8, 2.04, 'мьюз', 1.0), 0.9: (2.8, 2.04, 'мьюз', 1.0), 0.99: (2.8, 2.04, 'мьюз', 1.0)}
+    pos_aleksandr_0 | включи кино группа крови | включи кино группа крови | {0.5: (3.1, 1.62, 'мьюз', 1.0), 0.7: (3.1, 1.62, 'мьюз', 1.0), 0.9: (3.1, 1.62, 'мьюз', 1.0), 0.99: (3.1, 1.62, 'мьюз', 1.0)}
+    pos_aleksandr_1 | громкость пятьдесят | громкость пятьдесят | {0.5: (2.6, 1.44, 'мьюз', 1.0), 0.7: (2.6, 1.44, 'мьюз', 1.0), 0.9: (2.6, 1.44, 'мьюз', 1.0), 0.99: (2.6, 1.44, 'мьюз', 1.0)}
+    pos_aleksandr_2 | поставь на паузу | поставь на паузу | {0.5: (2.1, 1.29, 'мьюз', 1.0), 0.7: (2.1, 1.29, 'мьюз', 1.0), 0.9: (2.1, 1.29, 'мьюз', 1.0), 0.99: (2.1, 1.29, 'мьюз', 1.0)}
+    pos_aleksandr_3 | вруби мой плейлист | вруби мой плей лист | {0.5: (2.6, 1.89, 'мьюз', 1.0), 0.7: (2.6, 1.89, 'мьюз', 1.0), 0.9: (2.6, 1.89, 'мьюз', 1.0), 0.99: (2.6, 1.89, 'мьюз', 1.0)}
+    pos_artemiy_0 | громкость пятьдесят | громкость пятьдесят | {0.5: (2.1, 1.26, 'мьюз', 1.0), 0.7: (2.1, 1.26, 'мьюз', 1.0), 0.9: (2.1, 1.26, 'мьюз', 1.0), 0.99: (2.1, 1.26, 'мьюз', 1.0)}
+    pos_artemiy_1 | поставь на паузу | поставь на паузу | {0.5: (2.1, 1.2, 'мьюз', 1.0), 0.7: (2.1, 1.2, 'мьюз', 1.0), 0.9: (2.1, 1.2, 'мьюз', 1.0), 0.99: (2.1, 1.2, 'мьюз', 1.0)}
+    pos_artemiy_2 | вруби мой плейлист | вруби мой плэй лист | {0.5: (2.6, 1.08, 'мьюз', 1.0), 0.7: (2.6, 1.08, 'мьюз', 1.0), 0.9: (2.6, 1.08, 'мьюз', 1.0), 0.99: (2.6, 1.08, 'мьюз', 1.0)}
+    pos_artemiy_3 | громче | громче | {0.5: (2.1, 1.38, 'мьюз', 1.0), 0.7: (2.1, 1.38, 'мьюз', 1.0), 0.9: (2.1, 1.38, 'мьюз', 1.0), 0.99: (2.1, 1.38, 'мьюз', 1.0)}
+    pos_pavel_0 | поставь на паузу | поставь на паузу | {0.5: (2.4, 1.5, 'мьюз', 1.0), 0.7: (2.4, 1.5, 'мьюз', 1.0), 0.9: (2.4, 1.5, 'мьюз', 1.0), 0.99: (2.4, 1.5, 'мьюз', 1.0)}
+    pos_pavel_1 | вруби мой плейлист | вруби мой плэй лист | {0.5: (2.8, 1.41, 'мьюз', 1.0), 0.7: (2.8, 1.41, 'мьюз', 1.0), 0.9: (2.8, 1.41, 'мьюз', 1.0), 0.99: (2.8, 1.41, 'мьюз', 1.0)}
+    pos_pavel_2 | громче | громче | {0.5: (2.1, 1.23, 'мьюз', 1.0), 0.7: (2.1, 1.23, 'мьюз', 1.0), 0.9: (2.1, 1.23, 'мьюз', 1.0), 0.99: (2.1, 1.23, 'мьюз', 1.0)}
+    pos_pavel_3 | следующий трек | мьюз следующий трек | {0.5: (2.1, 1.2, 'мьюз', 0.79), 0.7: (2.1, 1.2, 'мьюз', 0.79), 0.9: (3.3, 1.8, 'мьюз', 1.0), 0.99: (3.3, 1.8, 'мьюз', 1.0)}
+    pos_tatiana_0 | вруби мой плейлист | вруби мой плейлист | {0.5: (2.1, 1.38, 'мьюз', 1.0), 0.7: (2.1, 1.38, 'мьюз', 1.0), 0.9: (2.1, 1.38, 'мьюз', 1.0), 0.99: (2.1, 1.38, 'мьюз', 1.0)}
+    pos_tatiana_1 | громче | громче | {0.5: (2.1, 1.26, 'мьюз', 1.0), 0.7: (2.1, 1.26, 'мьюз', 1.0), 0.9: (2.1, 1.26, 'мьюз', 1.0), 0.99: (2.1, 1.26, 'мьюз', 1.0)}
+    pos_tatiana_2 | следующий трек | следующий трек | {0.5: (2.8, 1.14, 'мьюз', 1.0), 0.7: (2.8, 1.14, 'мьюз', 1.0), 0.9: (2.8, 1.14, 'мьюз', 1.0), 0.99: (2.8, 1.14, 'мьюз', 1.0)}
+    pos_tatiana_3 | включи кино группа крови | ньюс включи кино группа крови | {0.5: (2.1, 1.26, 'мьюз', 0.79), 0.7: (2.1, 1.26, 'мьюз', 0.79), 0.9: (3.3, 1.74, 'мьюз', 1.0), 0.99: (3.3, 1.74, 'мьюз', 1.0)}
+    pos_victoria_0 | громче | громче | {0.5: (2.4, 1.59, 'мьюз', 1.0), 0.7: (2.4, 1.59, 'мьюз', 1.0), 0.9: (2.4, 1.59, 'мьюз', 1.0), 0.99: (2.4, 1.59, 'мьюз', 1.0)}
+    pos_victoria_1 | следующий трек | следующий трек | {0.5: (2.8, 1.44, 'мьюз', 1.0), 0.7: (2.8, 1.44, 'мьюз', 1.0), 0.9: (2.8, 1.44, 'мьюз', 1.0), 0.99: (2.8, 1.44, 'мьюз', 1.0)}
+    pos_victoria_2 | включи кино группа крови | включи кино группа крови | {0.5: (2.8, 1.29, 'мьюз', 1.0), 0.7: (2.8, 1.29, 'мьюз', 1.0), 0.9: (2.8, 1.29, 'мьюз', 1.0), 0.99: (2.8, 1.29, 'мьюз', 1.0)}
+    pos_victoria_3 | громкость пятьдесят | мьюз громкость пятьдесят | {0.5: (2.1, 1.17, 'мьюз', 0.79), 0.7: (2.1, 1.17, 'мьюз', 0.79), 0.9: (3.1, 1.8, 'мьюз', 1.0), 0.99: (3.1, 1.8, 'мьюз', 1.0)}
+    pos_mikhail_0 | следующий трек | следующий трек | {0.5: (2.4, 1.38, 'мьюз', 1.0), 0.7: (2.4, 1.38, 'мьюз', 1.0), 0.9: (2.4, 1.38, 'мьюз', 1.0), 0.99: (2.4, 1.38, 'мьюз', 1.0)}
+    pos_mikhail_1 | включи кино группа крови | включи кино группа крови | {0.5: (2.1, 1.26, 'мьюз', 1.0), 0.7: (2.1, 1.26, 'мьюз', 1.0), 0.9: (2.1, 1.26, 'мьюз', 1.0), 0.99: (2.1, 1.26, 'мьюз', 1.0)}
+    pos_mikhail_2 | громкость пятьдесят | громкость пятьдесят | {0.5: (2.1, 1.14, 'мьюз', 1.0), 0.7: (2.1, 1.14, 'мьюз', 1.0), 0.9: (2.1, 1.14, 'мьюз', 1.0), 0.99: (2.1, 1.14, 'мьюз', 1.0)}
+    pos_mikhail_3 | поставь на паузу | юс поставь на паузу | {0.5: (2.1, 1.17, 'мьюз', 1.0), 0.7: (2.1, 1.17, 'мьюз', 1.0), 0.9: (2.1, 1.17, 'мьюз', 1.0), 0.99: (2.1, 1.17, 'мьюз', 1.0)}
+    pos_vitaliy_0 | включи кино группа крови | включи кино группа крови | {0.5: (2.8, 1.32, 'мьюз', 1.0), 0.7: (2.8, 1.32, 'мьюз', 1.0), 0.9: (2.8, 1.32, 'мьюз', 1.0), 0.99: (2.8, 1.32, 'мьюз', 1.0)}
+    pos_vitaliy_1 | громкость пятьдесят | плюс громкость пятьдесят | {0.5: (2.1, 1.02, 'мьюз', 0.98), 0.7: (2.1, 1.02, 'мьюз', 0.98), 0.9: (2.1, 1.02, 'мьюз', 0.98), 0.99: (2.4, 1.26, 'мьюз', 1.0)}
+    pos_vitaliy_2 | поставь на паузу | поставь на паузу | {0.5: (1.9, 1.11, 'мьюз', 1.0), 0.7: (1.9, 1.11, 'мьюз', 1.0), 0.9: (1.9, 1.11, 'мьюз', 1.0), 0.99: (1.9, 1.11, 'мьюз', 1.0)}
+    pos_vitaliy_3 | вруби мой плейлист | юс вруби мой плэй лист | {0.5: (2.1, 1.2, 'мьюз', 0.94), 0.7: (2.1, 1.2, 'мьюз', 0.94), 0.9: (2.1, 1.2, 'мьюз', 0.94), 0.99: (3.1, 1.53, 'мьюз', 1.0)}
+    pos_yuriy_0 | громкость пятьдесят | None | {}
+    pos_yuriy_1 | поставь на паузу | поставь на паузу | {0.5: (2.1, 1.2, 'мьюз', 1.0), 0.7: (2.1, 1.2, 'мьюз', 1.0), 0.9: (2.1, 1.2, 'мьюз', 1.0), 0.99: (2.1, 1.2, 'мьюз', 1.0)}
+    pos_yuriy_2 | вруби мой плейлист | вруби мой плейлист | {0.5: (2.4, 1.26, 'мьюз', 1.0), 0.7: (2.4, 1.26, 'мьюз', 1.0), 0.9: (2.4, 1.26, 'мьюз', 1.0), 0.99: (2.4, 1.26, 'мьюз', 1.0)}
+    pos_yuriy_3 | громче | громче | {0.5: (2.6, 1.89, 'мьюз', 1.0), 0.7: (2.6, 1.89, 'мьюз', 1.0), 0.9: (2.6, 1.89, 'мьюз', 1.0), 0.99: (2.6, 1.89, 'мьюз', 1.0)}
+    pos_arina_0 | поставь на паузу | поставь на паузу | {0.5: (2.1, 1.38, 'мьюз', 1.0), 0.7: (2.1, 1.38, 'мьюз', 1.0), 0.9: (2.1, 1.38, 'мьюз', 1.0), 0.99: (2.1, 1.38, 'мьюз', 1.0)}
+    pos_arina_1 | вруби мой плейлист | юс вруби мой плейлист | {0.5: (2.1, 0.99, 'мьюз', 1.0), 0.7: (2.1, 0.99, 'мьюз', 1.0), 0.9: (2.1, 0.99, 'мьюз', 1.0), 0.99: (2.1, 0.99, 'мьюз', 1.0)}
+    pos_arina_2 | громче | громче | {0.5: (2.1, 1.14, 'мьюз', 1.0), 0.7: (2.1, 1.14, 'мьюз', 1.0), 0.9: (2.1, 1.14, 'мьюз', 1.0), 0.99: (2.1, 1.14, 'мьюз', 1.0)}
+    pos_arina_3 | следующий трек | следующий трек | {0.5: (3.1, 1.59, 'мьюз', 1.0), 0.7: (3.1, 1.59, 'мьюз', 1.0), 0.9: (3.1, 1.59, 'мьюз', 1.0), 0.99: (3.1, 1.59, 'мьюз', 1.0)}
+    ложно: neg_5_irina Он ввёл меня в конфуз своим вопросом {0.5: (2.8, 1.23, 'мьюз', 1.0), 0.7: (2.8, 1.23, 'мьюз', 1.0), 0.9: (2.8, 1.23, 'мьюз', 1.0), 0.99: (2.8, 1.23, 'мьюз', 1.0)}
+    ложно: neg_10_victoria Я купил арбуз и дыню на рынке {0.5: (4.0, 2.52, 'мьюз', 0.76), 0.7: (4.0, 2.52, 'мьюз', 0.76)}
+    ложно: neg_13_elena Хей, ребята, привет всем {0.5: (2.1, 1.08, 'мьюз', 0.78), 0.7: (2.1, 1.08, 'мьюз', 0.78)}
+
+мьюз ['мьюз']: порог 0.5: 48/48 ложных 51/76, порог 0.7: 48/48 ложных 48/76, порог 0.9: 48/48 ложных 44/76, порог 0.99: 48/48 ложных 37/76
+
+мьюз ньюс ['мьюз', 'ньюс', 'ньюз']: порог 0.5: 46/48 ложных 39/76, порог 0.7: 35/48 ложных 30/76, порог 0.9: 32/48 ложных 23/76, порог 0.99: 32/48 ложных 21/76
+
+мьюз юз ['мьюз', 'ньюс', 'ньюз', 'юз', 'юс']: порог 0.5: 45/48 ложных 41/76, порог 0.7: 34/48 ложных 26/76, порог 0.9: 32/48 ложных 21/76, порог 0.99: 32/48 ложных 17/76
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+
+мьюз и обманки ['мьюз']: порог 0.5: 48/48 ложных 14/76, порог 0.7: 48/48 ложных 12/76, порог 0.9: 48/48 ложных 8/76, порог 0.99: 48/48 ложных 7/76
+
+мьюз ньюс и обманки ['мьюз', 'ньюс', 'ньюз']: порог 0.5: 46/48 ложных 14/76, порог 0.7: 34/48 ложных 9/76, порог 0.9: 32/48 ложных 6/76, порог 0.99: 32/48 ложных 5/76
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+WARNING (VoskAPI:OutputArcForce():word-align-lattice.cc:594) Discarding word-ids at the end of a sentence, that don't have alignments.
+
+мьюз юз и обманки ['мьюз', 'ньюс', 'ньюз', 'юз', 'юс']: порог 0.5: 45/48 ложных 13/76, порог 0.7: 34/48 ложных 8/76, порог 0.9: 32/48 ложных 6/76, порог 0.99: 32/48 ложных 5/76
