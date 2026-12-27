@@ -96,7 +96,7 @@ class MuseTest {
     }
 
     /** Свои файлы: команда голосом, пауза, громкость. */
-    @Test fun files() = ActivityScenario.launch(MainActivity::class.java).use { scene ->
+    @Test fun files(): Unit = ActivityScenario.launch(MainActivity::class.java).use { scene ->
         lateinit var vm: MuseViewModel
         scene.onActivity { vm = ViewModelProvider(it)[MuseViewModel::class.java] }
         until("Модель не загрузилась", 90) { vm.state.value.phase !in setOf(Phase.LOADING, Phase.BROKEN) }
@@ -121,7 +121,7 @@ class MuseTest {
     }
 
     /** Чужой плеер: запуск по поиску и по ссылке, возвращение в Muse, управление. */
-    @Test fun otherPlayer() = ActivityScenario.launch(MainActivity::class.java).use { scene ->
+    @Test fun otherPlayer(): Unit = ActivityScenario.launch(MainActivity::class.java).use { scene ->
         lateinit var vm: MuseViewModel
         scene.onActivity { vm = ViewModelProvider(it)[MuseViewModel::class.java] }
         until("Модель не загрузилась", 90) { vm.state.value.phase !in setOf(Phase.LOADING, Phase.BROKEN) }
@@ -156,7 +156,7 @@ class MuseTest {
     }
 
     /** Экраны со всеми состояниями: картинки смотрит человек. */
-    @Test fun screens() = ActivityScenario.launch(MainActivity::class.java).use { scene ->
+    @Test fun screens(): Unit = ActivityScenario.launch(MainActivity::class.java).use { scene ->
         val level = mutableFloatStateOf(0.1f)
         val lists = listOf(mine, Playlist(2, "для качалки, спорт", Service.YTMUSIC, "x"), Playlist(3, "дорога", Service.FILES))
         val base = UiState(
