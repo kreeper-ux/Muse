@@ -1,0 +1,85 @@
+12-27 21:50:12.843  4288  4288 I AndroidRuntime: Using default boot image
+12-27 21:50:12.843  4288  4288 I AndroidRuntime: Leaving lock profiling enabled
+12-27 21:50:13.001  4288  4288 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-27 21:50:14.439  4304  4317 I TestRunner: started: otherPlayer(app.muse.MuseTest)
+12-27 21:50:14.456   566   587 W ActivityTaskManager: Background activity start for app.muse.speaker allowed because SYSTEM_ALERT_WINDOW permission is granted.
+12-27 21:50:18.165  4304  4330 I VoskAPI : ReadDataFiles():model.cc:223) Decoding params beam=10 max-active=3000 lattice-beam=2
+12-27 21:50:18.165  4304  4330 I VoskAPI : ReadDataFiles():model.cc:226) Silence phones 1:2:3:4:5:6:7:8:9:10
+12-27 21:50:18.222  4304  4330 I VoskAPI : RemoveOrphanNodes():nnet-nnet.cc:948) Removed 0 orphan nodes.
+12-27 21:50:18.223  4304  4330 I VoskAPI : RemoveOrphanComponents():nnet-nnet.cc:847) Removing 0 orphan components.
+12-27 21:50:18.442  4304  4330 I VoskAPI : ReadDataFiles():model.cc:259) Loading i-vector extractor from /data/user/0/app.muse.speaker/files/model-ru/ivector/final.ie
+12-27 21:50:18.566  4304  4330 I VoskAPI : ComputeDerivedVars():ivector-extractor.cc:183) Computing derived variables for iVector extractor
+12-27 21:50:19.028  4304  4330 I VoskAPI : ComputeDerivedVars():ivector-extractor.cc:204) Done.
+12-27 21:50:19.028  4304  4330 I VoskAPI : ReadDataFiles():model.cc:295) Loading HCL and G from /data/user/0/app.muse.speaker/files/model-ru/graph/HCLr.fst /data/user/0/app.muse.speaker/files/model-ru/graph/Gr.fst
+12-27 21:50:21.882  4304  4330 I VoskAPI : ReadDataFiles():model.cc:321) Loading winfo /data/user/0/app.muse.speaker/files/model-ru/graph/phones/word_boundary.int
+12-27 21:50:21.887  4304  4330 I VoskAPI : UpdateGrammarFst():recognizer.cc:330) ["мьюз", "хей мьюз", "эй мьюз", "хэй мьюз", "окей мьюз", "музыка", "музыку", "музыки", "музыкант", "музей", "муза", "муж", "мы уже", "минус", "плюс", "союз", "конфуз", "блюз", "ар
+12-27 21:50:21.888  4304  4330 I VoskAPI : Estimate():language_model.cc:140) Estimating language model with ngram-order=2, discount=0.5
+12-27 21:50:21.889  4304  4330 I VoskAPI : OutputToFst():language_model.cc:207) Created language model with 36 states and 77 arcs.
+12-27 21:50:21.889  4304  4330 I VoskAPI : OutputToFst():language_model.cc:209) Originally language model with 36 states and 77 arcs.
+12-27 21:50:23.673   566  1646 W ActivityTaskManager: Background activity start for app.muse.speaker allowed because SYSTEM_ALERT_WINDOW permission is granted.
+12-27 21:50:30.202   566  1167 W ActivityTaskManager: Background activity start for app.muse.speaker allowed because SYSTEM_ALERT_WINDOW permission is granted.
+12-27 21:50:31.532  4304  4317 I TestRunner: finished: otherPlayer(app.muse.MuseTest)
+12-27 21:50:31.568  4304  4317 I TestRunner: started: files(app.muse.MuseTest)
+12-27 21:50:31.762   566  1633 W ActivityTaskManager: Background activity start for app.muse.speaker allowed because SYSTEM_ALERT_WINDOW permission is granted.
+12-27 21:50:32.140  4304  4330 I VoskAPI : ReadDataFiles():model.cc:223) Decoding params beam=10 max-active=3000 lattice-beam=2
+12-27 21:50:32.140  4304  4330 I VoskAPI : ReadDataFiles():model.cc:226) Silence phones 1:2:3:4:5:6:7:8:9:10
+12-27 21:50:32.871  4304  4330 I VoskAPI : RemoveOrphanNodes():nnet-nnet.cc:948) Removed 0 orphan nodes.
+12-27 21:50:32.871  4304  4330 I VoskAPI : RemoveOrphanComponents():nnet-nnet.cc:847) Removing 0 orphan components.
+12-27 21:50:33.970  4304  4330 I VoskAPI : ReadDataFiles():model.cc:259) Loading i-vector extractor from /data/user/0/app.muse.speaker/files/model-ru/ivector/final.ie
+12-27 21:50:34.033  4304  4330 I VoskAPI : ComputeDerivedVars():ivector-extractor.cc:183) Computing derived variables for iVector extractor
+12-27 21:50:34.450  4304  4330 I VoskAPI : ComputeDerivedVars():ivector-extractor.cc:204) Done.
+12-27 21:50:34.450  4304  4330 I VoskAPI : ReadDataFiles():model.cc:295) Loading HCL and G from /data/user/0/app.muse.speaker/files/model-ru/graph/HCLr.fst /data/user/0/app.muse.speaker/files/model-ru/graph/Gr.fst
+12-27 21:50:35.206  4304  4330 I VoskAPI : ReadDataFiles():model.cc:321) Loading winfo /data/user/0/app.muse.speaker/files/model-ru/graph/phones/word_boundary.int
+12-27 21:50:35.207  4304  4330 I VoskAPI : UpdateGrammarFst():recognizer.cc:330) ["мьюз", "хей мьюз", "эй мьюз", "хэй мьюз", "окей мьюз", "музыка", "музыку", "музыки", "музыкант", "музей", "муза", "муж", "мы уже", "минус", "плюс", "союз", "конфуз", "блюз", "ар
+12-27 21:50:35.207  4304  4330 I VoskAPI : Estimate():language_model.cc:140) Estimating language model with ngram-order=2, discount=0.5
+12-27 21:50:35.207  4304  4330 I VoskAPI : OutputToFst():language_model.cc:207) Created language model with 36 states and 77 arcs.
+12-27 21:50:35.207  4304  4330 I VoskAPI : OutputToFst():language_model.cc:209) Originally language model with 36 states and 77 arcs.
+12-27 21:50:41.219  4304  4317 I TestRunner: finished: files(app.muse.MuseTest)
+12-27 21:50:41.222  4304  4317 I TestRunner: started: share(app.muse.MuseTest)
+12-27 21:50:41.398   566  1987 W ActivityTaskManager: Background activity start for app.muse.speaker allowed because SYSTEM_ALERT_WINDOW permission is granted.
+12-27 21:50:41.710  4304  4330 I VoskAPI : ReadDataFiles():model.cc:223) Decoding params beam=10 max-active=3000 lattice-beam=2
+12-27 21:50:41.710  4304  4330 I VoskAPI : ReadDataFiles():model.cc:226) Silence phones 1:2:3:4:5:6:7:8:9:10
+12-27 21:50:42.752  4304  4330 I VoskAPI : RemoveOrphanNodes():nnet-nnet.cc:948) Removed 0 orphan nodes.
+12-27 21:50:42.862  4304  4330 I VoskAPI : RemoveOrphanComponents():nnet-nnet.cc:847) Removing 0 orphan components.
+12-27 21:50:43.014  4304  4330 I VoskAPI : ReadDataFiles():model.cc:259) Loading i-vector extractor from /data/user/0/app.muse.speaker/files/model-ru/ivector/final.ie
+12-27 21:50:43.026  4304  4330 I VoskAPI : ComputeDerivedVars():ivector-extractor.cc:183) Computing derived variables for iVector extractor
+12-27 21:50:43.197  4304  4330 I VoskAPI : ComputeDerivedVars():ivector-extractor.cc:204) Done.
+12-27 21:50:43.197  4304  4330 I VoskAPI : ReadDataFiles():model.cc:295) Loading HCL and G from /data/user/0/app.muse.speaker/files/model-ru/graph/HCLr.fst /data/user/0/app.muse.speaker/files/model-ru/graph/Gr.fst
+12-27 21:50:44.464  4304  4317 I TestRunner: finished: share(app.muse.MuseTest)
+12-27 21:50:44.475  4304  4317 I TestRunner: started: voice(app.muse.MuseTest)
+12-27 21:50:44.496  4304  4317 I VoskAPI : ReadDataFiles():model.cc:223) Decoding params beam=10 max-active=3000 lattice-beam=2
+12-27 21:50:44.496  4304  4317 I VoskAPI : ReadDataFiles():model.cc:226) Silence phones 1:2:3:4:5:6:7:8:9:10
+12-27 21:50:44.786  4304  4317 I VoskAPI : RemoveOrphanNodes():nnet-nnet.cc:948) Removed 0 orphan nodes.
+12-27 21:50:44.790  4304  4317 I VoskAPI : RemoveOrphanComponents():nnet-nnet.cc:847) Removing 0 orphan components.
+12-27 21:50:45.015  4304  4330 I VoskAPI : ReadDataFiles():model.cc:321) Loading winfo /data/user/0/app.muse.speaker/files/model-ru/graph/phones/word_boundary.int
+12-27 21:50:45.016  4304  4330 I VoskAPI : UpdateGrammarFst():recognizer.cc:330) ["мьюз", "хей мьюз", "эй мьюз", "хэй мьюз", "окей мьюз", "музыка", "музыку", "музыки", "музыкант", "музей", "муза", "муж", "мы уже", "минус", "плюс", "союз", "конфуз", "блюз", "ар
+12-27 21:50:45.016  4304  4330 I VoskAPI : Estimate():language_model.cc:140) Estimating language model with ngram-order=2, discount=0.5
+12-27 21:50:45.016  4304  4330 I VoskAPI : OutputToFst():language_model.cc:207) Created language model with 36 states and 77 arcs.
+12-27 21:50:45.016  4304  4330 I VoskAPI : OutputToFst():language_model.cc:209) Originally language model with 36 states and 77 arcs.
+12-27 21:50:45.019  4304  4317 I VoskAPI : ReadDataFiles():model.cc:259) Loading i-vector extractor from /data/user/0/app.muse.speaker/files/model-ru/ivector/final.ie
+12-27 21:50:45.030  4304  4317 I VoskAPI : ComputeDerivedVars():ivector-extractor.cc:183) Computing derived variables for iVector extractor
+12-27 21:50:45.153  4304  4317 I VoskAPI : ComputeDerivedVars():ivector-extractor.cc:204) Done.
+12-27 21:50:45.153  4304  4317 I VoskAPI : ReadDataFiles():model.cc:295) Loading HCL and G from /data/user/0/app.muse.speaker/files/model-ru/graph/HCLr.fst /data/user/0/app.muse.speaker/files/model-ru/graph/Gr.fst
+12-27 21:50:45.656  4304  4317 I VoskAPI : ReadDataFiles():model.cc:321) Loading winfo /data/user/0/app.muse.speaker/files/model-ru/graph/phones/word_boundary.int
+12-27 21:50:45.656  4304  4317 I VoskAPI : UpdateGrammarFst():recognizer.cc:330) ["мьюз", "хей мьюз", "эй мьюз", "хэй мьюз", "окей мьюз", "музыка", "музыку", "музыки", "музыкант", "музей", "муза", "муж", "мы уже", "минус", "плюс", "союз", "конфуз", "блюз", "ар
+12-27 21:50:45.657  4304  4317 I VoskAPI : Estimate():language_model.cc:140) Estimating language model with ngram-order=2, discount=0.5
+12-27 21:50:45.657  4304  4317 I VoskAPI : OutputToFst():language_model.cc:207) Created language model with 36 states and 77 arcs.
+12-27 21:50:45.657  4304  4317 I VoskAPI : OutputToFst():language_model.cc:209) Originally language model with 36 states and 77 arcs.
+12-27 21:50:49.947  4304  4317 I TestRunner: finished: voice(app.muse.MuseTest)
+12-27 21:50:49.948  4304  4317 I TestRunner: started: screens(app.muse.MuseTest)
+12-27 21:50:49.951   566  1846 W ActivityTaskManager: Background activity start for app.muse.speaker allowed because SYSTEM_ALERT_WINDOW permission is granted.
+12-27 21:50:49.993  4304  4330 I VoskAPI : ReadDataFiles():model.cc:223) Decoding params beam=10 max-active=3000 lattice-beam=2
+12-27 21:50:49.993  4304  4330 I VoskAPI : ReadDataFiles():model.cc:226) Silence phones 1:2:3:4:5:6:7:8:9:10
+12-27 21:50:50.124  4304  4330 I VoskAPI : RemoveOrphanNodes():nnet-nnet.cc:948) Removed 0 orphan nodes.
+12-27 21:50:50.124  4304  4330 I VoskAPI : RemoveOrphanComponents():nnet-nnet.cc:847) Removing 0 orphan components.
+12-27 21:50:50.444  4304  4330 I VoskAPI : ReadDataFiles():model.cc:259) Loading i-vector extractor from /data/user/0/app.muse.speaker/files/model-ru/ivector/final.ie
+12-27 21:50:50.547  4304  4330 I VoskAPI : ComputeDerivedVars():ivector-extractor.cc:183) Computing derived variables for iVector extractor
+12-27 21:50:50.871  4304  4330 I VoskAPI : ComputeDerivedVars():ivector-extractor.cc:204) Done.
+12-27 21:50:50.871  4304  4330 I VoskAPI : ReadDataFiles():model.cc:295) Loading HCL and G from /data/user/0/app.muse.speaker/files/model-ru/graph/HCLr.fst /data/user/0/app.muse.speaker/files/model-ru/graph/Gr.fst
+12-27 21:50:51.473  4304  4330 I VoskAPI : ReadDataFiles():model.cc:321) Loading winfo /data/user/0/app.muse.speaker/files/model-ru/graph/phones/word_boundary.int
+12-27 21:50:51.474  4304  4330 I VoskAPI : UpdateGrammarFst():recognizer.cc:330) ["мьюз", "хей мьюз", "эй мьюз", "хэй мьюз", "окей мьюз", "музыка", "музыку", "музыки", "музыкант", "музей", "муза", "муж", "мы уже", "минус", "плюс", "союз", "конфуз", "блюз", "ар
+12-27 21:50:51.474  4304  4330 I VoskAPI : Estimate():language_model.cc:140) Estimating language model with ngram-order=2, discount=0.5
+12-27 21:50:51.474  4304  4330 I VoskAPI : OutputToFst():language_model.cc:207) Created language model with 36 states and 77 arcs.
+12-27 21:50:51.474  4304  4330 I VoskAPI : OutputToFst():language_model.cc:209) Originally language model with 36 states and 77 arcs.
+12-27 21:51:01.780  4304  4317 I TestRunner: finished: screens(app.muse.MuseTest)
+12-27 21:51:01.939  4288  4288 I AndroidRuntime: VM exiting with result code 0.
