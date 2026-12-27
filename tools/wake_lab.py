@@ -4,7 +4,7 @@
 Какие слова знает модель, как часто ловится имя и как часто оно мерещится в обычной речи.
 """
 import json, re, subprocess, sys, wave
-from multiprocessing import Pool
+from multiprocessing import get_context
 from pathlib import Path
 from vosk import Model, KaldiRecognizer, SetLogLevel
 
@@ -19,6 +19,7 @@ OTHER = [
     "Мой муж пришёл с работы и лёг спать", "Союз нерушимый республик свободных", "Он ввёл меня в конфуз своим вопросом",
     "Моя муза сегодня молчит", "Мои друзья уехали на море", "Музыкант играл на гитаре весь вечер", "Эй, ты куда пошёл",
     "Я купил арбуз и дыню на рынке", "Минус пять градусов на улице", "Блюз и джаз звучали до утра", "Хей, ребята, привет всем",
+    "Смотри новости на канале", "Семью с детьми пустили без очереди", "Все ушли, а он остался", "Возьми плюс один билет", "Эй, Миша, иди сюда",
 ]
 CANDIDATES = """мьюз мюз мьюс мюс муз муза музы музу мисс мюзик мьюзик мюсли юз юс узы муж мус мьюзе мюзе мью мю ньюс ньюз
 мюзикл мьюзикл мисью мюзет союз блюз хей эй хэй хай окей гей спотифай спотифае спотик ютуб ютубе ютюб яндекс яндексе фонк
@@ -41,8 +42,8 @@ def text_from(path, end):
 
 def wake(job):
     """Для каждого порога: когда поймано имя и где оно кончилось."""
-    path, words = job
-    g = words + [f"{c} {w}" for c in ("хей", "эй", "хэй", "окей") for w in words] + ["[unk]"]
+    path, words, decoys = job
+    g = words + [f"{c} {w}" for c in ("хей", "эй", "хэй", "окей") for w in words] + decoys + ["[unk]"]
     r = KaldiRecognizer(model, 16000, json.dumps(g, ensure_ascii=False)); r.SetWords(True); r.SetPartialWords(True)
     found = {}
     for i, c in enumerate(chunks(path)):
@@ -76,17 +77,28 @@ for i, t in enumerate(OTHER):
 print("\nкак слышится имя целиком:", flush=True)
 for p, c, cmd in pos: print(f"  {p.stem:22} {c}, {cmd} -> {free(p)}")
 
-src = Path(__file__).parent.parent / "app/src/main/java/app/muse/voice/Wake.kt"
-shipped = re.findall(r'"([^"]+)"', re.search(r"val words = listOf\((.*?)\)", src.read_text(), re.S).group(1))
-sets = {"в приложении": shipped}
-for w in ["мьюз", "мюз", "мьюс", "мюс", "муз", "мюзик", "юз", "мью", "мю", "ньюс", "ньюз", "мус", "мисс"]:
-    if w in known: sets[w] = [w]
-with Pool() as pool:
-    for name, words in sets.items():
+kt = (Path(__file__).parent.parent / "app/src/main/java/app/muse/voice/Wake.kt").read_text()
+def kotlin(name):
+    m = re.search(r"val " + name + r" = listOf\((.*?)\)", kt, re.S)
+    return re.findall(r'"([^"]+)"', m.group(1)) if m else []
+D = ["музыка", "музыку", "музыки", "музей", "муза", "муж", "мы уже", "минус", "союз", "мой", "мои", "эй ты", "юг", "мисс", "блюз", "арбуз"]
+sets = {
+    "в приложении": (kotlin("words"), kotlin("decoys")),
+    "мьюз": (["мьюз"], []), "мьюз ньюс": (["мьюз", "ньюс", "ньюз"], []), "мьюз юз": (["мьюз", "ньюс", "ньюз", "юз", "юс"], []),
+    "мьюз и обманки": (["мьюз"], D), "мьюз ньюс и обманки": (["мьюз", "ньюс", "ньюз"], D), "мьюз юз и обманки": (["мьюз", "ньюс", "ньюз", "юз", "юс"], D),
+}
+print("\nкак слышатся сервисы и английские имена:")
+for t in ["вруби мой плейлист в спотифай", "включи кино в спотифае", "включи кино в ютубе", "поставь музыку в яндексе", "включи фонк", "вруби плейлист фонк",
+          "включи линкин парк", "вруби металлику", "включи имэджин драгонс", "вруби музыку", "выруби музыку", "вруби погромче", "громкость тридцать пять"]:
+    for v in ("anna", "aleksandr"):
+        p = out / "x.wav"; say(v, t + ".", p); print(f"  {t} -> {free(p)}", flush=True)
+
+with get_context("fork").Pool() as pool:
+    for name, (words, decoys) in sets.items():
         words = [w for w in words if w in known]
         if not words: print(f"\n{name}: ни одного известного слова"); continue
-        hits = pool.map(wake, [(p, words) for p, _, _ in pos])
-        false = pool.map(wake, [(p, words) for p, _ in neg])
+        hits = pool.map(wake, [(p, words, decoys) for p, _, _ in pos])
+        false = pool.map(wake, [(p, words, decoys) for p, _ in neg])
         print(f"\n{name} {words}: " + ", ".join(
             f"порог {c}: {sum(c in h for h in hits)}/{len(hits)} ложных {sum(c in f for f in false)}/{len(false)}" for c in LEVELS), flush=True)
         if name == "в приложении":

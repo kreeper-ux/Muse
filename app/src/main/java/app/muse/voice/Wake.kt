@@ -4,11 +4,11 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Имя «Muse» (мьюз). Русская модель такого слова не знает, поэтому ловим похожие на слух слова.
+ * Имя «Muse» (мьюз). Модель знает слово «мьюз», но часто слышит вместо него «ньюс».
  * Список подобран прогоном синтезированных голосов: tools/wake_lab.py.
  */
 object Wake {
-    val words = listOf("мьюз", "мюз", "мьюс", "мюс")
+    val words = listOf("мьюз", "ньюс", "ньюз")
     private val calls = listOf("хей", "эй", "хэй", "окей")
 
     val grammar: String = JSONArray(words + calls.flatMap { c -> words.map { "$c $it" } } + "[unk]").toString()
