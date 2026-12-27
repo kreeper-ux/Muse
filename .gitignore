@@ -1,0 +1,9 @@
+.gradle/
+build/
+local.properties
+.idea/
+.kotlin/
+*.iml
+app/src/main/assets/model-ru/
+app/src/androidTest/assets/
+out/
