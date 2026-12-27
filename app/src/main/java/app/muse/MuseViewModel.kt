@@ -21,6 +21,7 @@ import app.muse.music.Players
 import app.muse.music.Playlist
 import app.muse.music.Service
 import app.muse.music.Song
+import app.muse.music.matching
 import app.muse.voice.Command
 import app.muse.voice.CommandParser
 import app.muse.voice.Mic
@@ -360,7 +361,7 @@ class MuseViewModel(app: Application) : AndroidViewModel(app), VoiceEngine.Liste
     private suspend fun search(query: String, s: Service) {
         say("Ищу «$query»", aloud = false)
         if (s == Service.FILES) {
-            val found = LocalLibrary.search(songs(), query)
+            val found = songs().matching(query)
             return if (found.isEmpty()) say("Не нашла на телефоне: $query") else playFiles(found, shuffle = false)
         }
         report(s, launcher.search(s, query, comeBack()), query)

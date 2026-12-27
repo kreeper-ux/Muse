@@ -15,13 +15,10 @@ import androidx.media3.session.MediaController
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import androidx.media3.session.SessionToken
-import app.muse.voice.Fuzzy
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
-
-data class Song(val id: Long, val title: String, val artist: String)
 
 /** Музыка, которая лежит на телефоне. */
 object LocalLibrary {
@@ -39,18 +36,6 @@ object LocalLibrary {
             }
         }
     }.getOrNull().orEmpty()
-
-    /** Песни, похожие на запрос: по названию, артисту или вместе. */
-    fun search(songs: List<Song>, query: String): List<Song> {
-        val scored = songs.map { s ->
-            s to listOf(s.title, s.artist, "${s.artist} ${s.title}", "${s.title} ${s.artist}").maxOf {
-                val inside = Fuzzy.key(query).length >= 4 && Fuzzy.key(it).contains(Fuzzy.key(query))
-                if (inside) 0.95 else Fuzzy.similarity(it, query)
-            }
-        }.filter { it.second >= 0.65 }
-        val best = scored.maxOfOrNull { it.second } ?: return emptyList()
-        return scored.filter { it.second >= best - 0.1 }.sortedByDescending { it.second }.map { it.first }
-    }
 }
 
 /** Плеер для своих файлов: играет и при закрытом приложении, управляется из шторки. */

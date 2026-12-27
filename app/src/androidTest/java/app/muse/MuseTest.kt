@@ -12,6 +12,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import app.muse.audio.Speaker
+import app.muse.music.LocalLibrary
 import app.muse.music.NowPlaying
 import app.muse.music.Playlist
 import app.muse.music.Service
@@ -114,8 +115,8 @@ class MuseTest {
         until("Не продолжило") { vm.state.value.now?.playing == true }
         command("громкость тридцать")
         until("Громкость: ${vm.state.value.volume}") { vm.state.value.volume in 24..36 }
-        command("включи песню вторая мелодия")
-        until("Не нашло песню: ${vm.state.value.now}") { vm.state.value.now?.title == "Вторая мелодия" }
+        command("включи песню вторая мелодия с телефона")
+        until("Не нашло песню: ${vm.state.value.now} в ${LocalLibrary.songs(app)}") { vm.state.value.now?.title == "Вторая мелодия" }
         command("выключи музыку")
         until("Не выключило") { !audio.isMusicActive }
     }

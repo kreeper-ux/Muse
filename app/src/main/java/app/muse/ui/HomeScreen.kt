@@ -173,7 +173,7 @@ private fun Player(s: UiState, a: HomeActions) = Column(
         Column(Modifier.weight(1f)) {
             Text(s.now?.title ?: "Музыка", style = Type.strong, color = Ink.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
             val sub = s.now?.let { listOf(it.artist, it.app).filter(String::isNotBlank).joinToString(" · ") }
-                ?: if (s.access.players) "Ничего не играет" else "Кнопки уже работают"
+                ?: if (s.access.players) "Ничего не играет" else "Кнопки управляют любым плеером"
             Text(sub, style = Type.small, color = Ink.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         IconBtn(Icons.previous, "Предыдущий трек", onClick = a.previous)

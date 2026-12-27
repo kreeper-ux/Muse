@@ -17,6 +17,10 @@ for n in "1 440 Первая мелодия" "2 660 Вторая мелодия"
 done
 adb shell content call --method scan_volume --uri content://media --arg external_primary || true
 sleep 20
+# Лаунчер эмулятора любит зависнуть и закрыть экран своим окном
+adb shell am force-stop com.google.android.apps.nexuslauncher
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null || true
+adb shell input keyevent KEYCODE_BACK; sleep 5
 adb logcat -c
 timeout 700 adb shell am instrument -w -r $P.test/androidx.test.runner.AndroidJUnitRunner > out/instrument.log 2>&1
 adb logcat -d > out/logcat.txt

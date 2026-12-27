@@ -3,6 +3,8 @@ package app.muse
 import app.muse.music.Links
 import app.muse.music.Playlist
 import app.muse.music.Service
+import app.muse.music.Song
+import app.muse.music.matching
 import app.muse.voice.Command
 import app.muse.voice.Command.*
 import app.muse.voice.CommandParser
@@ -87,6 +89,18 @@ class CommandsTest {
         assertTrue(Fuzzy.similarity("Rock", "рок") > 0.95)
         assertTrue(Fuzzy.similarity("Chill", "чил") > 0.95)
         assertTrue(Fuzzy.similarity("для сна", "качалка") < 0.5)
+    }
+
+    @Test fun ownFiles() {
+        val songs = listOf(
+            Song(1, "Первая мелодия", "Проверка"), Song(2, "Вторая мелодия", "Проверка"),
+            Song(3, "In The End", "Linkin Park"), Song(4, "Numb (Official)", "Linkin Park"), Song(5, "Группа крови", "Кино"),
+        )
+        fun ids(q: String) = songs.matching(q).map { it.id }
+        assertEquals(listOf(2L), ids("вторая мелодия"))
+        assertEquals(listOf(3L, 4L), ids("линкин парк"))
+        assertEquals(listOf(5L), ids("кино группа крови"))
+        assertEquals(emptyList<Long>(), ids("третья симфония"))
     }
 
     @Test fun links() {

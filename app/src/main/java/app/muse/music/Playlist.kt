@@ -23,7 +23,7 @@ data class Playlist(
     val tracks: List<Long> = emptyList(),
 ) {
     val aliases get() = names.split(',').map { it.trim() }.filter { it.isNotEmpty() }
-    val title get() = aliases.firstOrNull().orEmpty()
+    val title get() = aliases.firstOrNull().orEmpty().replaceFirstChar { it.uppercase() }
 
     fun toJson(): JSONObject = JSONObject()
         .put("id", id).put("names", names).put("service", service.name)
