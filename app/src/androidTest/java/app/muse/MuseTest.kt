@@ -15,6 +15,7 @@ import app.muse.audio.Speaker
 import app.muse.music.NowPlaying
 import app.muse.music.Playlist
 import app.muse.music.Service
+import app.muse.music.Song
 import app.muse.ui.HomeActions
 import app.muse.ui.HomeScreen
 import app.muse.ui.MuseTheme
@@ -181,7 +182,7 @@ class MuseTest {
         show("playlist_new") { PlaylistScreen(Playlist(9, "", Service.SPOTIFY), true, true, {}, { emptyList() }, {}, {}, {}) }
         show("playlist_link") { PlaylistScreen(mine, false, true, {}, { emptyList() }, {}, {}, {}) }
         show("playlist_files") {
-            PlaylistScreen(lists[2], false, true, {}, { List(12) { app.muse.music.Song(it.toLong(), "Песня $it", "Артист") } }, {}, {}, {})
+            PlaylistScreen(lists[2], false, true, {}, { List(12) { Song(it.toLong(), "Песня $it", "Артист") } }, {}, {}, {})
         }
     }
 }
