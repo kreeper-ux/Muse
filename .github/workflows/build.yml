@@ -13,21 +13,6 @@ permissions:
   contents: write
 
 jobs:
-  voice:
-    name: Проверка имени Muse
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          sudo apt-get update -q && sudo apt-get install -y -q rhvoice rhvoice-russian ffmpeg
-          pip install --user vosk
-          bash tools/model.sh
-          mkdir -p out && python3 tools/wake_lab.py app/src/main/assets/model-ru /tmp/wavs 2>&1 | tee out/wake.txt
-      - name: Отчёт в отдельную ветку
-        if: always()
-        run: bash tools/report.sh ci-voice "${{ github.token }}"
-
   apk:
     name: APK и эмулятор
     runs-on: ubuntu-latest

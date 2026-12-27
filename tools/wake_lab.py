@@ -4,6 +4,7 @@
 Какие слова знает модель, как часто ловится имя и как часто оно мерещится в обычной речи.
 """
 import json, re, subprocess, sys, wave
+from multiprocessing import Pool
 from pathlib import Path
 from vosk import Model, KaldiRecognizer, SetLogLevel
 
@@ -33,22 +34,27 @@ def chunks(path):
     data = wave.open(str(path)).readframes(10**9)
     return [data[i:i + 3200] for i in range(0, len(data), 3200)]
 
-def wake(path, words, conf):
-    """Секунда, когда имя поймано, конец имени, хвост текста."""
+def text_from(path, end):
+    f = KaldiRecognizer(model, 16000)
+    f.AcceptWaveform(b"".join(chunks(path))[int(end * 16000) * 2:])
+    return json.loads(f.FinalResult())["text"]
+
+def wake(job):
+    """Для каждого порога: когда поймано имя и где оно кончилось."""
+    path, words = job
     g = words + [f"{c} {w}" for c in ("хей", "эй", "хэй", "окей") for w in words] + ["[unk]"]
     r = KaldiRecognizer(model, 16000, json.dumps(g, ensure_ascii=False)); r.SetWords(True); r.SetPartialWords(True)
-    cs = chunks(path)
-    for i, c in enumerate(cs):
+    found = {}
+    for i, c in enumerate(chunks(path)):
         closed = r.AcceptWaveform(c)
         j = json.loads(r.Result() if closed else r.PartialResult())
         for w in j.get("result", j.get("partial_result", [])):
-            if w["word"] in words and w.get("conf", 1) >= conf:
-                end = w["end"]
-                f = KaldiRecognizer(model, 16000)
-                data = b"".join(cs)[int(end * 16000) * 2:]
-                f.AcceptWaveform(data)
-                return (i + 1) * 0.1, end, json.loads(f.FinalResult())["text"]
-    return None
+            if w["word"] in words:
+                for conf in LEVELS:
+                    if w.get("conf", 1) >= conf: found.setdefault(conf, (round((i + 1) * 0.1, 1), w["end"], w["word"], round(w.get("conf", 1), 2)))
+    return found
+
+LEVELS = (0.5, 0.7, 0.9, 0.99)
 
 def free(path):
     r = KaldiRecognizer(model, 16000)
@@ -67,7 +73,7 @@ for i, t in enumerate(OTHER):
     for v in VOICES[i % 3::3]:
         p = out / f"neg_{i}_{v}.wav"; say(v, t + ".", p); neg.append((p, t))
 
-print("\nкак слышится имя целиком:")
+print("\nкак слышится имя целиком:", flush=True)
 for p, c, cmd in pos: print(f"  {p.stem:22} {c}, {cmd} -> {free(p)}")
 
 src = Path(__file__).parent.parent / "app/src/main/java/app/muse/voice/Wake.kt"
@@ -75,15 +81,15 @@ shipped = re.findall(r'"([^"]+)"', re.search(r"val words = listOf\((.*?)\)", src
 sets = {"в приложении": shipped}
 for w in ["мьюз", "мюз", "мьюс", "мюс", "муз", "мюзик", "юз", "мью", "мю", "ньюс", "ньюз", "мус", "мисс"]:
     if w in known: sets[w] = [w]
-for name, words in sets.items():
-    words = [w for w in words if w in known]
-    if not words: print(f"\n{name}: ни одного известного слова"); continue
-    for conf in (0.5, 0.7, 0.9):
-        hits = [(p, cmd, wake(p, words, conf)) for p, _, cmd in pos]
-        false = [(p.stem, t) for p, t in neg if wake(p, words, conf)]
-        ok = [h for h in hits if h[2]]
-        good = sum(h[1] == h[2][2] for h in ok)
-        print(f"\n{name} {words} порог {conf}: поймано {len(ok)}/{len(hits)}, команда слово в слово {good}, ложных {len(false)}/{len(neg)}")
-        if name == "в приложении" and conf == 0.7:
-            for p, cmd, h in hits: print("   ", p.stem, "|", cmd, "|", h)
-            for f in false: print("    ложно:", f)
+with Pool() as pool:
+    for name, words in sets.items():
+        words = [w for w in words if w in known]
+        if not words: print(f"\n{name}: ни одного известного слова"); continue
+        hits = pool.map(wake, [(p, words) for p, _, _ in pos])
+        false = pool.map(wake, [(p, words) for p, _ in neg])
+        print(f"\n{name} {words}: " + ", ".join(
+            f"порог {c}: {sum(c in h for h in hits)}/{len(hits)} ложных {sum(c in f for f in false)}/{len(false)}" for c in LEVELS), flush=True)
+        if name == "в приложении":
+            for (p, _, cmd), h in zip(pos, hits): print("   ", p.stem, "|", cmd, "|", text_from(p, h[0.7][1]) if 0.7 in h else None, "|", h)
+            for (p, t), f in zip(neg, false):
+                if f: print("    ложно:", p.stem, t, f)
