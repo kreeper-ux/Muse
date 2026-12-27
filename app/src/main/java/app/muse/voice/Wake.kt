@@ -4,14 +4,18 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Имя «Muse» (мьюз). Модель знает слово «мьюз», но часто слышит вместо него «ньюс».
- * Список подобран прогоном синтезированных голосов: tools/wake_lab.py.
+ * Имя «Muse» (мьюз). Ищем его маленьким словарём: само имя и слова-обманки, похожие на слух.
+ * Без обманок модель принимает за имя «муж», «минус» и «музыка». Подобрано прогоном голосов: tools/wake_lab.py.
  */
 object Wake {
-    val words = listOf("мьюз", "ньюс", "ньюз")
+    private val words = listOf("мьюз")
     private val calls = listOf("хей", "эй", "хэй", "окей")
+    private val decoys = listOf(
+        "музыка", "музыку", "музыки", "музыкант", "музей", "муза", "муж", "мы уже", "минус", "плюс", "союз", "конфуз", "блюз", "арбуз",
+        "мой", "мои", "моя", "меня", "мне", "миша", "мисс", "юг", "эй ты", "семью", "семью с", "новости", "ньюс", "люся", "можно", "мимо",
+    )
 
-    val grammar: String = JSONArray(words + calls.flatMap { c -> words.map { "$c $it" } } + "[unk]").toString()
+    val grammar: String = JSONArray(words + calls.flatMap { c -> words.map { "$c $it" } } + decoys + "[unk]").toString()
 
     /** Секунда от начала потока, на которой закончилось имя, или null. json: ответ распознавания со словами. */
     fun end(json: String): Double? {
@@ -24,5 +28,5 @@ object Wake {
         return null
     }
 
-    private const val MIN_CONFIDENCE = 0.7
+    private const val MIN_CONFIDENCE = 0.9
 }

@@ -13,7 +13,8 @@ sealed interface Command {
     data class VolumeTo(val percent: Int) : Command
     data class VolumeBy(val percent: Int) : Command
     data class Play(val playlist: Playlist) : Command
-    data class PlayAnything(val service: Service?) : Command
+    /** unsure: сказано «вруби музыку», а модель слышит так же и «выруби». */
+    data class PlayAnything(val service: Service?, val unsure: Boolean = false) : Command
     data class Search(val query: String, val service: Service?) : Command
     data class Unknown(val text: String) : Command
 }
@@ -30,6 +31,7 @@ object CommandParser {
 
     fun parse(raw: String, playlists: List<Playlist>): Command {
         val words = raw.lowercase().replace('ё', 'е').replace(Regex("[^\\p{L}\\p{N}% ]"), " ")
+            .replace(Regex("(в )?(вспоте|спасти ф)\\S*"), "в спотифай")
             .replace("плей лист", "плейлист").replace("плэй лист", "плейлист")
             .split(' ').filter { it.isNotEmpty() && it !in fillers }
         if (words.isEmpty()) return Command.Unknown("")
@@ -65,7 +67,7 @@ object CommandParser {
         if (subject.isEmpty() || subject.all { it.startsWith("мо") && it.length <= 4 || it.startsWith("как") }) {
             val named = best(rest.joinToString(" "), pool)?.takeIf { it.second > 0.9 }?.first
             val pick = named ?: pool.firstOrNull()?.takeIf { saidPlaylist || subject.isNotEmpty() }
-            return if (pick != null) Command.Play(pick) else Command.PlayAnything(service)
+            return if (pick != null) Command.Play(pick) else Command.PlayAnything(service, unsure = service == null && words[verb].startsWith("вруб"))
         }
 
         val need = if (saidPlaylist) 0.55 else 0.72

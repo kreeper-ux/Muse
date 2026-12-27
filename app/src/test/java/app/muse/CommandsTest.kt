@@ -66,7 +66,11 @@ class CommandsTest {
     }
 
     @Test fun search() {
-        check("вруби музыку", PlayAnything(null))
+        check("включи музыку", PlayAnything(null))
+        check("вруби музыку", PlayAnything(null, unsure = true))
+        check("включи кино вспотевшее", Search("кино", Service.SPOTIFY))
+        check("включи фонг", Play(phonk))
+        check("вруби плэй лист фонд", Play(phonk))
         check("включи музыку в спотифай", PlayAnything(Service.SPOTIFY))
         check("включи музыку с телефона", PlayAnything(Service.FILES))
         check("включи песню звезда по имени солнце", Search("звезда по имени солнце", null))

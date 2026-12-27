@@ -109,6 +109,7 @@ class MuseTest {
         snap("real_files")
         command("пауза")
         until("Не встало на паузу") { vm.state.value.now?.playing == false }
+        until("Звук не затих") { !audio.isMusicActive }
         command("вруби музыку")
         until("Не продолжило") { vm.state.value.now?.playing == true }
         command("громкость тридцать")

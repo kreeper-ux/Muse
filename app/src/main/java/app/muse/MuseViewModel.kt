@@ -91,6 +91,7 @@ class MuseViewModel(app: Application) : AndroidViewModel(app), VoiceEngine.Liste
     /** Попросили команду кнопкой: выполняется в потоке микрофона, движок не рассчитан на два потока. */
     @Volatile private var wantCommand = false
     @Volatile private var wantCancel = false
+    @Volatile private var byButton = false
 
     private val engineLock = Any()
 
@@ -110,6 +111,7 @@ class MuseViewModel(app: Application) : AndroidViewModel(app), VoiceEngine.Liste
         if (wantCommand) {
             wantCommand = false
             e.startCommand()
+            byButton = true
         }
         e.feed(data, size)
     }
@@ -244,6 +246,7 @@ class MuseViewModel(app: Application) : AndroidViewModel(app), VoiceEngine.Liste
     // Голос: всё ниже приходит из потока микрофона
 
     override fun onWake() {
+        byButton = false
         feedback.duck()
         _state.update { it.copy(phase = Phase.LISTENING, heard = "", reply = "") }
     }
@@ -259,7 +262,7 @@ class MuseViewModel(app: Application) : AndroidViewModel(app), VoiceEngine.Liste
             _state.update { it.copy(heard = text) }
             task {
                 var command = CommandParser.parse(text, _state.value.settings.playlists)
-                if ((command is Command.Search || command is Command.Unknown) && _state.value.settings.precise) {
+                if ((command is Command.Search || command is Command.Unknown && byButton) && _state.value.settings.precise) {
                     precise.recognize(pcm)?.let { better ->
                         val again = CommandParser.parse(better, _state.value.settings.playlists)
                         if (again !is Command.Unknown) {
@@ -320,9 +323,14 @@ class MuseViewModel(app: Application) : AndroidViewModel(app), VoiceEngine.Liste
                 )
             }
             is Command.Play -> playList(c.playlist)
-            is Command.PlayAnything -> playAnything(c.service)
+            is Command.PlayAnything -> {
+                // Музыка уже играет, значит просили «выруби»
+                if (c.unsure && players.soundOn) return perform(Command.Pause())
+                playAnything(c.service)
+            }
             is Command.Search -> search(c.query, c.service ?: _state.value.settings.service)
-            is Command.Unknown -> say(if (c.text.isEmpty()) "Не расслышала" else "Не поняла: ${c.text}")
+            // Имя могло послышаться в разговоре, поэтому вслух об этом не говорим
+            is Command.Unknown -> say("Не поняла: ${c.text}", aloud = byButton)
         }
     }
 
@@ -378,6 +386,10 @@ class MuseViewModel(app: Application) : AndroidViewModel(app), VoiceEngine.Liste
     private fun say(text: String, aloud: Boolean = true) {
         _state.update { it.copy(reply = text) }
         if (aloud && _state.value.settings.speak) feedback.say(text)
+        viewModelScope.launch {
+            delay(6000)
+            _state.update { if (it.reply == text && it.phase != Phase.WORKING) it.copy(reply = "") else it }
+        }
     }
 
     override fun onCleared() {

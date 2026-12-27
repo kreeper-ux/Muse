@@ -20,7 +20,7 @@ class PlayerActivity : Activity() {
         setContentView(TextView(this).apply { text = "Тестовый плеер"; textSize = 30f })
         if (session == null) session = MediaSession(applicationContext, "fake").apply {
             setCallback(object : MediaSession.Callback() {
-                override fun onPlay() = play(title)
+                override fun onPlay() = play(track)
                 override fun onPause() = pause()
                 override fun onPlayFromSearch(query: String?, extras: Bundle?) = play("поиск $query")
                 override fun onSkipToNext() = play("следующий")
@@ -35,14 +35,14 @@ class PlayerActivity : Activity() {
         val query = intent.getStringExtra(SearchManager.QUERY)
         if (query != null) play("поиск $query")
         else {
-            title = intent.dataString ?: "просто музыка"
+            track = intent.dataString ?: "просто музыка"
             show(false)
         }
     }
 
     companion object {
         private var session: MediaSession? = null
-        private var title = ""
+        private var track = ""
         private val sound by lazy {
             val rate = 22050
             val pcm = ShortArray(rate) { (sin(it * 0.06) * 4000).toInt().toShort() }
@@ -54,7 +54,7 @@ class PlayerActivity : Activity() {
         }
 
         private fun play(what: String) {
-            title = what
+            track = what
             sound.play()
             show(true)
         }
@@ -66,7 +66,7 @@ class PlayerActivity : Activity() {
 
         private fun show(playing: Boolean) {
             session?.setMetadata(
-                MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, title)
+                MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, track)
                     .putString(MediaMetadata.METADATA_KEY_ARTIST, "Проверка").build(),
             )
             session?.setPlaybackState(
